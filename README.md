@@ -41,6 +41,19 @@ If you push the starter to GitHub, you can also mark it as a
 | `npm run format`    | Prettier, including Tailwind class sorting     |
 | `npm run check`     | Lint + typecheck + format check (CI runs this) |
 
+## Git hooks
+
+[Husky](https://typicode.github.io/husky/) sets these up on `npm install`:
+
+- **pre-commit:** runs ESLint (with auto-fix) and Prettier on the staged
+  files only, through lint-staged, so commits stay fast.
+- **pre-push:** runs `npm run check` (lint, typecheck, format check) and
+  stops the push if anything fails.
+
+Skip them once with `git commit --no-verify` or `git push --no-verify`.
+If you copy the starter before running `git init`, run `npm install`
+again after `git init` so the hooks get installed.
+
 ## Layout
 
 ```
@@ -51,6 +64,7 @@ src/
   lib/utils.ts    cn() helper to merge Tailwind classes
 public/           Static files
 .github/          CI: check + build on every push and pull request
+.husky/           Git hooks: pre-commit and pre-push
 ```
 
 `@/` points to `src/`, so imports look like `import { cn } from "@/lib/utils"`.

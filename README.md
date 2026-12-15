@@ -17,7 +17,7 @@ cd my-app
 
 # 3. Set up env and install
 cp .env.example .env.local
-nvm use                            # Node 22 (see .nvmrc); any Node >= 20.9 works
+nvm use                            # Node 26 LTS (see .nvmrc)
 npm install
 
 # 4. Start a fresh repo and run it
